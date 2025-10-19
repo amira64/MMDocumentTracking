@@ -1,0 +1,74 @@
+﻿@model MMDocumentTracking.Models.DashboardViewModel
+@{
+    Layout = null; // مهم لتجنب sidebar/header
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        direction: rtl; /* لأن البيانات بالعربي */
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .chart-container {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    table {
+        width: 60%;
+        margin: 0 auto;
+        border-collapse: collapse;
+        text-align: center;
+    }
+
+    table, th, td {
+        border: 1px solid #444;
+    }
+
+    th, td {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+</style>
+
+<h2>نظرة عامة على المستندات</h2>
+
+<div class="chart-container">
+    <img src="@Model.ChartImageBase64" style="width:@(Model.ChartWidth)px; height:@(Model.ChartHeight)px;" />
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>الحالة</th>
+            <th>عدد المستندات</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>مكتمل</td>
+            <td>@Model.CompletedDocuments</td>
+        </tr>
+        <tr>
+            <td>منتهي</td>
+            <td>@Model.CancelledDocuments</td>
+        </tr>
+        <tr>
+            <td>للمتابعه</td>
+            <td>@Model.WaitingDocuments</td>
+        </tr>
+        <tr>
+            <td>قيد الإجراء</td>
+            <td>@Model.UnderProcessingDocuments</td>
+        </tr>
+    </tbody>
+</table>
